@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="토스 IH" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <title>시계토끼 × 토익스피킹 전 유형 랜덤 트레이너</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="js-warning-banner" class="js-warning-banner">
+    ⚠️ 현재 앱/파일 미리보기(카카오톡·아이폰 파일앱 등)에서는 보안상 터치(JavaScript)가 차단됩니다!<br />
+    👉 <strong>Chrome / Safari 브라우저</strong>로 열거나, PC에서 <strong>핸드폰_접속_서버실행.bat</strong> 실행 후 주소(http://...)로 접속해주세요.
+  </div>
+  <header class="topbar">
+    <div class="brand" onclick="app.switchView('home')">
+      <div class="brand-icon">⏱️</div>
+      <div>
+        <div class="brand-title">시계토끼 × 토스 랜덤 트레이너</div>
+        <div class="brand-sub">Part 1~5 전 유형 100% · 4지선다 퀴즈 &amp; 실전 모의고사</div>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-view="home" onclick="app.switchView('home')">🏠 홈 &amp; 30회</button>
+      <button class="nav-btn" data-view="blankfill" onclick="app.switchView('blankfill')">✍️ 빈칸 쓰기</button>
+      <button class="nav-btn" data-view="quiz" onclick="app.switchView('quiz')">📝 4지선다</button>
+      <button class="nav-btn" data-view="arena" onclick="app.switchView('arena')">🎙️ 실전 말하기</button>
+      <button class="nav-btn" data-view="vault" onclick="app.switchView('vault')">🐰 만능50선</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: HOME & COVERAGE MATRIX ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div>
+          <div class="hero-badge">🎯 토스 IH 목표 맞춤 · 30회분 모의고사 (총 252문항) · 시계토끼 50선</div>
+          <h1>베이스가 없어도 3단계로<br />토스 IH 완성하는 랜덤 트레이너!</h1>
+          <p>
+            <strong>1단계 📝 4지선다</strong>(감 잡기·오답해설) → <strong>2단계 ✍️ IH 빈칸조립</strong>(사진/표 보고 단어 탭·타이핑) →
+            <strong>3단계 🎙️ 실전 30회 모의고사</strong>까지! 핸드폰에서도 한 손으로 톡톡 풀 수 있습니다.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-accent" onclick="app.startBlankFill('2')">✍️ 사진·전치사 빈칸 쓰기</button>
+            <button class="btn btn-success" onclick="app.startFreeWrite('2')">🔥 쌩으로 전체 문장 쓰기 (NEW!)</button>
+            <button class="btn btn-primary" onclick="app.startFullMock()">🚀 30회 실전 모의고사</button>
+            <button class="btn btn-outline" onclick="app.startQuizMode('all', 'all')">📝 4지선다 퀴즈</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">유형 마스터리</div>
+            <div class="stat-value" id="stat-coverage">0% <span>(0/25)</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">총 연습 문항</div>
+            <div class="stat-value" id="stat-practiced">0 <span>문항</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">완료한 모의고사</div>
+            <div class="stat-value" id="stat-mocks">0 <span>/ 30회</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">즐겨찾기 만능문장</div>
+            <div class="stat-value" id="stat-bookmarks">0 <span>/ 50</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 30 Full Mock Tests Selector -->
+      <div class="card" style="margin-bottom:24px;">
+        <div class="section-header" style="margin-bottom:12px;">
+          <div class="section-title">📅 실전 IH 모의고사 30회차 완전판 (Part 3·4·5 겹침 제로 · 각 11문항)</div>
+          <button class="btn btn-sm btn-accent" onclick="app.startFullMock()">🎲 30회분 풀에서 랜덤 모의고사</button>
+        </div>
+        <div id="mock30-grid" class="mock30-grid"></div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">🗺️ 토익스피킹 파트별 전체 세부유형 맵 (클릭하면 해당 유형 바로 랜덤 출제)</div>
+        <button class="btn btn-sm btn-outline" onclick="app.switchView('vault')">🐰 시계토끼 50선 도감 보기</button>
+      </div>
+      <div id="parts-matrix" class="parts-matrix"></div>
+    </section>
+
+    <!-- ==================== VIEW 1.5: 4-CHOICE RANDOM QUIZ ==================== -->
+    <section id="view-quiz" class="view">
+      <div class="drill-bar">
+        <span style="font-weight:700; font-size:13.5px;">📝 퀴즈 필터:</span>
+        <select id="quiz-filter-part" class="select-input" onchange="app.onQuizPartChange()">
+          <option value="all">전체 파트 (Part 1 ~ 5 랜덤)</option>
+          <option value="1">Part 1: 지문 읽기 (억양·끊어읽기)</option>
+          <option value="2">Part 2: 사진 묘사 (문법·5단계)</option>
+          <option value="3">Part 3: 질문 답변 (시제·만능문장)</option>
+          <option value="4">Part 4: 표 보고 답하기 (전치사·오답정정)</option>
+          <option value="5">Part 5: 의견 제시 (입장·논리·만능문장)</option>
+        </select>
+        <select id="quiz-filter-subtype" class="select-input" onchange="app.applyQuizFilter()">
+          <option value="all">전체 세부유형</option>
+        </select>
+        <button class="btn btn-outline btn-sm" id="btn-quiz-wrong-only" onclick="app.startWrongQuizReview()">🔁 틀린 문제만 다시 풀기</button>
+        <button class="btn btn-primary btn-sm" onclick="app.nextQuizQuestion()">🔀 다음 랜덤 문제</button>
+      </div>
+
+      <div class="quiz-score-bar">
+        <div class="quiz-metrics">
+          <span id="quiz-part-badge" class="badge badge-blue">Part 3</span>
+          <span id="quiz-subtype-badge" class="badge badge-purple">세부유형</span>
+          <span id="quiz-streak-badge" class="badge badge-amber">🔥 0연속 정답</span>
+        </div>
+        <div class="quiz-metrics">
+          <span id="quiz-score-text" style="font-size:13.5px; font-weight:700;">점수: 0 / 0 (0%)</span>
+          <button class="btn btn-outline btn-sm" onclick="app.speakCurrentQuiz()">🔊 문제 듣기</button>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div id="quiz-context"></div>
+        <div id="quiz-question-box" class="q-prompt-box" style="margin-top:12px;"></div>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-feedback-area"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 1.8: IH BLANK-FILL & FREE-WRITING ==================== -->
+    <section id="view-blankfill" class="view">
+      <!-- Mode Switcher: Blank-Fill vs Full-Sentence Free Writing vs 1-Sec Tense Reflex -->
+      <div class="mode-switch-bar">
+        <button id="mode-btn-bf" class="mode-switch-btn active" onclick="app.switchWritingSubMode('bf')">
+          ⌨️ 빈칸 키워드 쓰기
+        </button>
+        <button id="mode-btn-fw" class="mode-switch-btn" onclick="app.switchWritingSubMode('fw')">
+          🔥 쌩 문장 쓰기·첨삭
+        </button>
+        <button id="mode-btn-rx" class="mode-switch-btn" onclick="app.switchWritingSubMode('rx')">
+          ⚡ 1초 시제 반사 (PDF p.14)
+        </button>
+      </div>
+
+      <!-- SUBMODE A: BLANK-FILL -->
+      <div id="submode-bf">
+        <div class="drill-bar">
+          <span style="font-weight:700; font-size:13.5px;">✍️ 빈칸 쓰기 필터:</span>
+          <select id="bf-filter-part" class="select-input" onchange="app.applyBlankFillFilter()">
+            <option value="all">전체 랜덤 (사진·표·만능50선 모두)</option>
+            <option value="2" selected>Part 2: 사진 보고 장소·전치사(at/in/on) 쓰기 (12장)</option>
+            <option value="0">🐰 시계토끼 만능문장 50선 키워드 쓰기 (50문항)</option>
+            <option value="3">Part 3: 질문 답변 만능키워드 쓰기 (30세트)</option>
+            <option value="4">Part 4: 표 보고 전치사(on/at/in)·오답정정 쓰기 (60문항)</option>
+            <option value="5">Part 5: 60초 의견제시 뼈대·키워드 쓰기 (30문항)</option>
+          </select>
+          <label class="toggle-label">
+            <input type="checkbox" id="bf-typing-mode" checked onchange="app.renderBlankFill()" />
+            ⌨️ 직접 텍스트 입력 (끄면 단어칩 탭)
+          </label>
+          <button class="btn btn-primary btn-sm" onclick="app.nextBlankFill()">🔀 다음 랜덤 문제</button>
+        </div>
+
+        <div class="quiz-card">
+          <div class="exam-badges" style="margin-bottom:12px;">
+            <span id="bf-part-badge" class="badge badge-blue">Part 2</span>
+            <span id="bf-subtype-badge" class="badge badge-purple">사진 묘사</span>
+            <span class="badge badge-amber">⌨️ 키워드·전치사 직접 입력</span>
+          </div>
+          <div id="bf-context"></div>
+          <div id="bf-sentence-area" class="bf-sentence"></div>
+          <div id="bf-word-bank" class="bf-word-bank"></div>
+          <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-success" style="flex:1; min-height:46px;" onclick="app.checkBlankFill()">✅ 채점 &amp; 해설 보기</button>
+            <button class="btn btn-outline" onclick="app.showBlankHint()">💡 힌트(첫 글자)</button>
+            <button class="btn btn-outline" onclick="app.resetBlankFillSlots()">🔄 비우기</button>
+            <button class="btn btn-primary" onclick="app.nextBlankFill()">다음 문제 ➔</button>
+          </div>
+          <div id="bf-feedback-area"></div>
+        </div>
+      </div>
+
+      <!-- SUBMODE B: FULL-SENTENCE FREE WRITING -->
+      <div id="submode-fw" style="display:none;">
+        <div class="drill-bar">
+          <span style="font-weight:700; font-size:13.5px;">🔥 쌩 작문 필터:</span>
+          <select id="fw-filter-part" class="select-input" onchange="app.applyFreeWriteFilter()">
+            <option value="all">전체 랜덤 (Part 2~5)</option>
+            <option value="2" selected>Part 2: 사진 보고 처음부터 영작 (12장)</option>
+            <option value="3">Part 3: 질문 보고 처음부터 영작 (90문항)</option>
+            <option value="4">Part 4: 표 보고 처음부터 영작 (90문항)</option>
+            <option value="5">Part 5: 60초 의견 처음부터 영작 (30문항)</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="app.nextFreeWrite()">🔀 다음 랜덤 문제</button>
+        </div>
+
+        <div class="quiz-card">
+          <div class="exam-badges" style="margin-bottom:12px;">
+            <span id="fw-part-badge" class="badge badge-blue">Part 2</span>
+            <span id="fw-subtype-badge" class="badge badge-purple">사진 묘사</span>
+            <span id="fw-target-badge" class="badge badge-amber">목표: 30초 (약 35단어+)</span>
+          </div>
+          <div id="fw-context"></div>
+
+          <details style="margin-top:12px;">
+            <summary style="cursor:pointer; font-size:13px; font-weight:700; color:var(--accent);">
+              💡 막힐 때만 열기: 시계토끼 파트별 뼈대 공식 살짝 보기
+            </summary>
+            <div id="fw-skeleton-peek" class="hint-block" style="margin-top:8px;"></div>
+          </details>
+
+          <textarea id="fw-textarea" class="fw-textarea" placeholder="빈칸 없이 처음부터 끝까지 직접 영어 문장을 적어보세요! (예: This is a picture taken at a cafe. The first thing I can see in this picture is...)" autocapitalize="sentences" autocorrect="off" spellcheck="false" oninput="app.updateFreeWriteStats()"></textarea>
+
+          <div class="fw-meta-bar">
+            <span id="fw-word-count">단어 수: 0 words (예상 발화 약 0초)</span>
+            <button class="btn btn-outline btn-sm" onclick="app.speakUserFreeWrite()">🔊 내가 쓴 문장 들어보기</button>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-success" style="flex:1; min-height:48px;" onclick="app.gradeFreeWrite()">✅ 제출 &amp; 시계토끼 IH 자동 첨삭 받기</button>
+            <button class="btn btn-outline" onclick="app.clearFreeWrite()">🔄 지우기</button>
+            <button class="btn btn-primary" onclick="app.nextFreeWrite()">다음 문제 ➔</button>
+          </div>
+
+          <div id="fw-feedback-area"></div>
+        </div>
+      </div>
+
+      <!-- SUBMODE C: 1-SECOND TENSE REFLEX DRILL (PDF Page 14) -->
+      <div id="submode-rx" style="display:none;">
+        <div class="quiz-card">
+          <div class="exam-badges" style="margin-bottom:12px;">
+            <span class="badge badge-amber">⚡ PDF Page 14 연동 · 1초 시제 반사 훈련</span>
+            <span id="rx-score-badge" class="badge badge-green">연속 0회</span>
+          </div>
+          <div class="q-direction">
+            질문의 <strong>첫 단어(Did you / Have you ever / When was / Would you / Is it true)</strong>만 보고 1초 만에 반사적으로 받아치는 문장을 써보세요!
+          </div>
+          <div id="rx-prompt" class="q-prompt-box" style="margin-top:10px;"></div>
+          <div style="margin-top:12px;">
+            <input type="text" id="rx-input" class="fw-textarea" style="min-height:54px; height:54px; margin-top:0;" placeholder="예: Yes, I have. I went..." autocapitalize="sentences" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault(); app.checkReflex();}" />
+          </div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-success" style="flex:1; min-height:46px;" onclick="app.checkReflex()">✅ 1초 반사 확인</button>
+            <button class="btn btn-outline" onclick="app.speakReflexPrompt()">🔊 질문 듣기</button>
+            <button class="btn btn-primary" onclick="app.nextReflex()">다음 질문 ➔</button>
+          </div>
+          <div id="rx-feedback-area"></div>
+
+          <div class="quiz-rabbit-box" style="margin-top:18px;">
+            <div style="font-weight:800; color:var(--accent); margin-bottom:8px;">🛟 머리가 하얘졌을 때 침묵 방지 필러 &amp; 과거 치트키 (PDF p.14)</div>
+            <div id="rx-fillers-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: EXAM & DRILL ARENA ==================== -->
+    <section id="view-arena" class="view">
+      <!-- Drill Filter Bar (shown in drill mode) -->
+      <div id="drill-bar" class="drill-bar">
+        <span style="font-weight:700; font-size:13.5px;">🎯 랜덤 출제 필터:</span>
+        <select id="filter-part" class="select-input" onchange="app.onPartFilterChange()">
+          <option value="all">전체 파트 (Part 1 ~ 5 랜덤)</option>
+          <option value="1">Part 1: 지문 읽기 (Q1~Q2)</option>
+          <option value="2">Part 2: 사진 묘사 (Q3~Q4)</option>
+          <option value="3">Part 3: 질문 답변 (Q5~Q7)</option>
+          <option value="4">Part 4: 표 보고 답하기 (Q8~Q10)</option>
+          <option value="5">Part 5: 의견 제시 (Q11)</option>
+        </select>
+        <select id="filter-subtype" class="select-input" onchange="app.applyDrillFilter()">
+          <option value="all">전체 세부유형</option>
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="app.nextRandomDrill()">🔀 다음 랜덤 문제</button>
+        <button class="btn btn-accent btn-sm" onclick="app.startFullMock()">🚀 실전 모의고사(11문항) 전환</button>
+      </div>
+
+      <!-- Exam Top Status Bar -->
+      <div class="exam-header-bar">
+        <div class="exam-badges">
+          <span id="arena-mode-badge" class="badge badge-amber">랜덤 드릴</span>
+          <span id="arena-part-badge" class="badge badge-blue">Part 1</span>
+          <span id="arena-subtype-badge" class="badge badge-purple">광고 / 프로모션</span>
+          <span id="arena-progress-badge" class="badge badge-green">1 / 11</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+          <label class="toggle-label">
+            <input type="checkbox" id="toggle-hints" checked onchange="app.toggleHints()" />
+            🐰 시계토끼 힌트 보기
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="toggle-auto" checked />
+            자동 진행(실전)
+          </label>
+          <label class="toggle-label" style="font-size:12.5px; color:var(--text-muted);">
+            음성속도
+            <select id="tts-rate" class="select-input" style="padding:4px 8px; font-size:12px;">
+              <option value="0.85">0.85x (느리게)</option>
+              <option value="0.95" selected>0.95x (실전)</option>
+              <option value="1.05">1.05x (빠르게)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Timer Panel -->
+      <div class="timer-box">
+        <div class="phase-indicator">
+          <div id="phase-dot" class="phase-dot"></div>
+          <div>
+            <div id="phase-label" style="font-weight:800; font-size:15px;">준비 대기 중 (READY)</div>
+            <div id="phase-sub" style="font-size:12.5px; color:var(--text-muted);">시작 버튼을 누르면 실제 토스처럼 안내음과 함께 타이머가 시작됩니다.</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+          <div id="timer-digits" class="timer-digits">00:45</div>
+          <button id="btn-timer-start" class="btn btn-success btn-sm" onclick="app.startQuestionFlow()">▶ 실전 시작</button>
+          <button id="btn-timer-pause" class="btn btn-outline btn-sm" onclick="app.togglePause()" disabled>⏸ 일시정지</button>
+          <button id="btn-skip-phase" class="btn btn-outline btn-sm" onclick="app.skipPhase()" disabled>⏭ 단계 건너뛰기</button>
+          <button class="btn btn-outline btn-sm" onclick="app.speakCurrentPrompt()">🔊 문제 다시 듣기</button>
+          <button id="btn-next-q" class="btn btn-primary btn-sm" onclick="app.goNextQuestion()">다음 문항 ➔</button>
+        </div>
+        <div class="timer-progress-wrap">
+          <div id="timer-progress-bar" class="timer-progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- Main Split: Question Stage + 시계토끼 Template Hint Panel -->
+      <div id="arena-grid" class="arena-grid">
+        <div class="q-stage">
+          <div id="q-direction" class="q-direction"></div>
+          <div id="q-body"></div>
+
+          <!-- Voice Recorder & Live Transcript -->
+          <div class="recorder-box">
+            <div class="recorder-controls">
+              <button id="btn-rec" class="btn btn-danger btn-sm" onclick="app.toggleRecording()">🎙️ 내 답변 녹음</button>
+              <audio id="playback-audio" controls style="height:34px; display:none;"></audio>
+              <span id="rec-status" style="font-size:12.5px; color:var(--text-muted);">마이크로 답변을 녹음하고 시계토끼 모범답안과 비교해보세요.</span>
+            </div>
+            <div id="stt-transcript" class="transcript-box">
+              <span style="color:var(--text-muted);">[실시간 음성인식 텍스트] 녹음을 시작하면 영어 발화가 여기에 표시됩니다 (Chrome/Edge 지원).</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 시계토끼 Hint & Model Answer Panel -->
+        <aside class="hint-panel" id="hint-panel">
+          <div class="hint-title">🐰 시계토끼 맞춤 템플릿 &amp; 치트키</div>
+          <div id="hint-content"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: 시계토끼 만능도감 (50선 & 파트별 공식) ==================== -->
+    <section id="view-vault" class="view">
+      <div class="section-header">
+        <div class="section-title">🐰 시계토끼 파트별 만능 뼈대 공식 (Part 1 ~ Part 5)</div>
+      </div>
+      <div id="vault-part-formulas" class="parts-matrix" style="margin-bottom:28px;"></div>
+
+      <div class="section-header">
+        <div class="section-title">⚡ 1초 시제 반사 치트시트 &amp; 침묵 방지 필러 (PDF p.14)</div>
+        <button class="btn btn-sm btn-accent" onclick="app.startReflexDrill()">⚡ 1초 반사 훈련 바로가기</button>
+      </div>
+      <div id="vault-reflex-grid" class="golden-grid" style="margin-bottom:24px;"></div>
+
+      <div class="section-header">
+        <div class="section-title">✨ 시계토끼 만능문장 50선 (클릭 시 원어민 발음 재생)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="vault-search" class="text-input" placeholder="키워드 검색 (예: stress, time, 돈...)" oninput="app.renderVaultSentences()" />
+          <label class="toggle-label">
+            <input type="checkbox" id="vault-only-starred" onchange="app.renderVaultSentences()" />
+            ⭐ 즐겨찾기만
+          </label>
+        </div>
+      </div>
+      <div id="vault-category-chips" class="vault-filters"></div>
+      <div id="vault-golden-grid" class="golden-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: LEARNING HISTORY ==================== -->
+    <section id="view-history" class="view">
+      <div class="section-header">
+        <div class="section-title">📊 최근 학습 기록 &amp; 모의고사 이력</div>
+        <button class="btn btn-outline btn-sm" onclick="app.resetProgress()">🗑️ 학습 기록 초기화</button>
+      </div>
+      <div class="card">
+        <div id="history-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav">
+    <button class="mobile-nav-btn active" data-view="home" onclick="app.switchView('home')">
+      <span class="m-ico">🏠</span><span>홈·30회</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="blankfill" onclick="app.switchView('blankfill')">
+      <span class="m-ico">✍️</span><span>빈칸쓰기</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="quiz" onclick="app.switchView('quiz')">
+      <span class="m-ico">📝</span><span>4지선다</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="arena" onclick="app.switchView('arena')">
+      <span class="m-ico">🎙️</span><span>실전말하기</span>
+    </button>
+    <button class="mobile-nav-btn" data-view="vault" onclick="app.switchView('vault')">
+      <span class="m-ico">🐰</span><span>50선</span>
+    </button>
+  </nav>
+
+  <script src="data/templates.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="data/questions_extra_p1_p3.js"></script>
+  <script src="data/questions_extra_p4_p5.js"></script>
+  <script src="data/quiz.js"></script>
+  <script src="data/blankfill.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
