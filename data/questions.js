@@ -145,7 +145,7 @@ window.TOSS_QUESTIONS = {
         closing: "Overall, she looks very focused and busy."
       },
       keyVocab: ["wearing a white blouse and glasses", "typing on a laptop", "a potted plant", "large glass windows", "focused"],
-      modelAnswer: "This is a picture taken in a modern office. The first thing I can see in this picture is a woman working at a desk. She is wearing a white blouse and glasses, and she is typing on her laptop. On the desk, there is a coffee mug, a notebook, and a small potted plant. In the background, I can see large glass windows and office furniture. Overall, it looks like she is busy."
+      modelAnswer: "This is a picture taken indoors in an office. The first thing I can see from this picture is a woman sitting at a desk. She is wearing a white shirt and glasses. She is using a laptop. On the desk, there is a cup and a notebook. In the background, I can see big windows. Overall, it looks like she is busy."
     },
     {
       id: "P2-02",
@@ -162,7 +162,7 @@ window.TOSS_QUESTIONS = {
         closing: "Overall, it seems like they are relaxed and enjoying their conversation."
       },
       keyVocab: ["The first thing I can see", "One of them / The other", "Both of them", "looking at each other", "In the background"],
-      modelAnswer: "This is a picture taken at a cozy cafe. The first thing I can see in this picture is two people sitting at a wooden table. One of them is a man wearing a blue shirt, and he is smiling. The other is a woman wearing a beige sweater. Both of them are talking to each other with coffee cups and a laptop on the table. In the background, I can see a coffee counter."
+      modelAnswer: "This is a picture taken indoors at a cafe. The first thing I can see from this picture is two people sitting at a table. One of them is a man wearing a blue shirt. He is smiling. The other is a woman wearing a jacket. Both of them are talking to each other. In the background, I can see a coffee counter."
     },
     {
       id: "P2-03",
@@ -179,7 +179,7 @@ window.TOSS_QUESTIONS = {
         closing: "Overall, it looks like a peaceful and pleasant day."
       },
       keyVocab: ["jogging along a paved path", "sitting on a wooden bench", "reading a book", "green trees", "city skyline"],
-      modelAnswer: "This is a picture taken outdoors in a sunny city park. In the foreground, a man in sportswear is jogging along a paved path. On the left side of the picture, a woman is sitting on a wooden bench and reading a book. In the background, I can see lush green trees, a wide lawn, and a city skyline in the distance. Overall, everyone looks relaxed and seems to be enjoying the nice weather."
+      modelAnswer: "This is a picture taken outdoors at a park. The first thing I can see from this picture is a man running. He is wearing casual clothes. On the left side, there is a woman sitting on a bench. She is reading a book. In the background, I can see green trees and tall buildings."
     },
     {
       id: "P2-04",
@@ -196,7 +196,7 @@ window.TOSS_QUESTIONS = {
         closing: "Overall, the market looks lively and busy."
       },
       keyVocab: ["vendor wearing an apron", "wooden stall", "handing a paper bag", "fresh fruits and vegetables", "under awnings"],
-      modelAnswer: "This is a picture taken outdoors at a busy street market. In the foreground, a vendor wearing an apron is standing behind a wooden stall filled with fresh fruits and vegetables. He is smiling and handing a paper bag to a female customer. In the background, several other shoppers are walking along the sidewalk under colorful awnings. Overall, the atmosphere looks very lively and welcoming."
+      modelAnswer: "This is a picture taken outdoors at a market. The first thing I can see from this picture is two people. One of them is a man. He is giving a shopping bag to a woman. The other is a woman wearing a jacket. Both of them are smiling. In front of them, there are a lot of fruits and vegetables."
     },
     {
       id: "P2-05",
@@ -213,7 +213,7 @@ window.TOSS_QUESTIONS = {
         closing: "Overall, the store looks bright, clean, and well-organized."
       },
       keyVocab: ["browsing clothes on a rack", "wearing a striped shirt", "sales clerk", "holding a folded sweater", "neatly arranged shelves"],
-      modelAnswer: "This is a picture taken indoors at a bright clothing store. On the left side of the picture, a woman wearing a striped shirt is browsing clothes on a rack. On the right side, a sales clerk is standing and holding a folded sweater. In the background, I can see neatly displayed shelves and mannequins. Overall, the store looks very tidy and modern."
+      modelAnswer: "This is a picture taken indoors at a clothing store. The first thing I can see from this picture is two women. One of them is on the left. She is looking at clothes. The other is on the right. She is holding a shirt. In the background, I can see a lot of clothes displayed on the shelves."
     },
     {
       id: "P2-06",
@@ -230,7 +230,7 @@ window.TOSS_QUESTIONS = {
         closing: "Overall, they look very professional and engaged in the discussion."
       },
       keyVocab: ["conference room", "wearing business attire", "sitting around a long table", "pointing at a chart", "paying attention"],
-      modelAnswer: "This is a picture taken in a modern conference room. There are five businesspeople having a meeting. Four people wearing formal attire are sitting around a long table with laptops and documents in front of them. Meanwhile, a man is standing next to a whiteboard and pointing at a bar chart while giving a presentation. Overall, everyone looks very professional and focused."
+      modelAnswer: "This is a picture taken indoors in an office. The first thing I can see from this picture is five people having a meeting. Four people are sitting at a table with laptops. On the right side, there is a man standing and pointing at a board. In the background, I can see big windows and office furniture."
     },
     {
       id: "P2-07",
@@ -247,7 +247,7 @@ window.TOSS_QUESTIONS = {
         closing: "Overall, they look happy and seem to be enjoying their meal."
       },
       keyVocab: ["wearing a black apron", "serving plates of food", "family of three", "framed pictures on the wall", "enjoying their meal"],
-      modelAnswer: "This is a picture taken indoors at a bright restaurant. In the middle of the picture, a waiter wearing a black apron is standing and serving plates of food to a family of three seated at a table. The customers are smiling warmly. In the background, I can see framed pictures hanging on the wall and other dining tables. Overall, the restaurant looks cozy and welcoming."
+      modelAnswer: "This is a picture taken indoors at a restaurant. The first thing I can see from this picture is four people. A man is standing and serving food to a family. The family is sitting at a table and smiling. In the background, I can see other tables and pictures on the wall."
     }
   ],
 

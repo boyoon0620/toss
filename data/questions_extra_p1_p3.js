@@ -318,7 +318,7 @@
         closing: "Overall, everyone looks busy preparing for their trip."
       },
       keyVocab: ["airport terminal", "pulling suitcases", "looking at a screen", "large glass windows", "airplane outside"],
-      modelAnswer: "This is a picture taken indoors at a modern airport terminal. There are many travelers in this picture. In the foreground, several people are walking across the floor while pulling their rolling suitcases. On the left side, two people are standing and looking up at a departure screen. In the background, I can see large glass windows with an airplane outside. Overall, everyone looks busy."
+      modelAnswer: "This is a picture taken indoors at an airport. The first thing I can see from this picture is many people walking with bags. On the left side, two people are looking at a big screen. In the background, I can see big windows and an airplane outside."
     },
     {
       id: "P2-09", subType: "p2_pair_indoor", subTypeName: "2~3인 소그룹 (실내)",
@@ -332,7 +332,7 @@
         closing: "Overall, they look very quiet and focused."
       },
       keyVocab: ["at a library", "sitting at a wooden table", "reading open books", "taking notes", "tall bookshelves"],
-      modelAnswer: "This is a picture taken indoors at a bright public library. There are two people in this picture, a man and a woman. They are sitting at a wooden study table, reading open books, and taking notes. In the background, I can see tall bookshelves filled with many books. Overall, the library looks peaceful and they look very focused."
+      modelAnswer: "This is a picture taken indoors at a library. The first thing I can see from this picture is two people sitting at a table. One of them is a man, and the other is a woman. Both of them are reading books and taking notes. In the background, I can see a lot of books on the shelves."
     },
     {
       id: "P2-10", subType: "p2_single_indoor", subTypeName: "1인 중심 (실내)",
@@ -346,7 +346,7 @@
         closing: "Overall, the store looks bright, clean, and well-stocked."
       },
       keyVocab: ["at a supermarket", "pushing a shopping cart", "reaching for a product", "stocked shelves", "grocery aisle"],
-      modelAnswer: "This is a picture taken indoors at a bright supermarket. In the foreground, a woman is pushing a shopping cart down an aisle. She is reaching out her hand to grab a product from a shelf. On both sides, there are neatly stocked shelves and colorful produce displays in the background. Overall, the supermarket looks very clean and organized."
+      modelAnswer: "This is a picture taken indoors at a supermarket. The first thing I can see from this picture is a woman. She is pushing a cart and taking a box from the shelf. She is wearing casual clothes. In the background, I can see a lot of products displayed on the shelves. Overall, it looks like she is busy shopping."
     },
     {
       id: "P2-11", subType: "p2_crowd_outdoor", subTypeName: "다수 인물 (실외/거리/공원)",
@@ -360,7 +360,7 @@
         closing: "Overall, it looks like a calm and sunny morning."
       },
       keyVocab: ["at a bus stop", "waiting for a bus", "under a glass shelter", "looking at a smartphone", "city street and trees"],
-      modelAnswer: "This is a picture taken outdoors at a city bus stop. There are three commuters waiting under a glass shelter. They are wearing smart-casual work clothes, and one person is checking a smartphone. In the background, there is a city street lined with green trees and buildings. Overall, everyone looks calm while waiting for their bus."
+      modelAnswer: "This is a picture taken outdoors at a bus stop. The first thing I can see from this picture is three people waiting for a bus. They are wearing casual clothes. One of them is looking at a phone. In the background, I can see a street, green trees, and buildings."
     },
     {
       id: "P2-12", subType: "p2_crowd_outdoor", subTypeName: "다수 인물 (실외/거리/공원)",
@@ -374,7 +374,7 @@
         closing: "Overall, they look very serious and focused on their work."
       },
       keyVocab: ["at a construction site", "wearing yellow hard hats", "safety vests", "looking at blueprints", "building under construction"],
-      modelAnswer: "This is a picture taken outdoors at a construction site. In the foreground, there are two workers wearing yellow hard hats and safety vests. They are holding and looking at blueprints together while discussing the project. In the background, there is a building under construction. Overall, they look very professional and focused."
+      modelAnswer: "This is a picture taken outdoors at a construction site. The first thing I can see from this picture is two men. Both of them are wearing yellow hats and safety vests. They are looking at a big paper together. In the background, I can see a building."
     }
   );
 })();
