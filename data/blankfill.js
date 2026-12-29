@@ -14,120 +14,148 @@ window.TOSS_BLANKFILL = (function () {
     const items = [];
 
     // -----------------------------------------------------------------------
-    // PART 2: 12장 모든 사진 — 장소 + 전치사(at/in/on) + 핵심동작 직접 입력!
+    // PART 2: 12장 모든 사진 — 시계토끼 2026 가이드북 100% 반영!
+    // [1. 장소(taken at/in/indoors/outdoors)] → [2. The first thing I can see from/in this picture is~]
+    // → [3. 인물 구분(one of them / the other / another) & 공통점(both of them) & 전치사(at/in/on)]
     // -----------------------------------------------------------------------
     const p2Patterns = [
       { id: "P2-01",
-        parts: ["This is a picture ", " ", " a modern ", ". ", " the middle, a woman is ", " at a desk and typing ", " a laptop."],
+        parts: ["This is a picture ", " ", " an ", ". The ", " thing I can see ", " this picture is a woman ", " at a desk. She ", " glasses and is typing ", " a laptop."],
         blanks: [
-          { answer: "taken", hintKo: "찍힌(t...)", grammarNote: "사진 묘사 필수 수동태: picture taken (in/at)" },
+          { answer: "taken", hintKo: "찍힌(t...)", grammarNote: "1단계 도입 필수 수동태: This is a picture taken ~" },
           { answer: "in", accepts: ["in", "at"], hintKo: "전치사(in/at)", grammarNote: "실내 공간 전치사: in an office / at an office" },
-          { answer: "office", hintKo: "장소(사무실)", grammarNote: "사무실 배경 키워드: office" },
-          { answer: "In", hintKo: "전치사(가운데에)", grammarNote: "위치 고정 표현: In the middle (of the picture)" },
-          { answer: "sitting", hintKo: "앉아있는(~ing)", grammarNote: "현재진행형: is sitting at a desk" },
-          { answer: "on", hintKo: "전치사(노트북으로)", grammarNote: "기기 전치사: typing on a laptop / computer" }
+          { answer: "office", hintKo: "장소(사무실)", grammarNote: "장소 키워드: office" },
+          { answer: "first", hintKo: "첫번째(f...)", grammarNote: "2단계 핵심 도입: The first thing I can see from/in this picture is ~" },
+          { answer: "from", accepts: ["from", "in"], hintKo: "전치사(from/in)", grammarNote: "가이드북 공식: from this picture / in this picture 둘 다 가능!" },
+          { answer: "working", accepts: ["working", "sitting"], hintKo: "일하는(~ing)", grammarNote: "명사+ing 능동 수식: a woman working at a desk" },
+          { answer: "has", accepts: ["has", "is wearing", "wears"], hintKo: "가지고있다(has)", grammarNote: "외모·소유 특징은 현재형(has)! (is having X!)" },
+          { answer: "on", hintKo: "전치사(노트북으로)", grammarNote: "기기 전치사: typing on a laptop" }
         ] },
       { id: "P2-02",
-        parts: ["This is a picture taken ", " a cozy ", ". There ", " two people sitting ", " a wooden table. ", " the background, I can see a coffee counter."],
+        parts: ["This is a picture taken ", " a ", ". The ", " thing I can see ", " this picture is two people sitting ", " a table. ", " of them is a man, and the ", " is a woman. ", " of them are talking to each other."],
         blanks: [
           { answer: "at", accepts: ["at", "in"], hintKo: "전치사(at/in)", grammarNote: "장소 전치사: taken at/in a cafe" },
-          { answer: "cafe", accepts: ["cafe", "coffee shop"], hintKo: "장소(카페)", grammarNote: "카페 장소 키워드: cafe / coffee shop" },
-          { answer: "are", hintKo: "be동사(복수)", grammarNote: "복수 수일치: There are two people" },
+          { answer: "cafe", accepts: ["cafe", "coffee shop"], hintKo: "장소(카페)", grammarNote: "장소 키워드: cafe" },
+          { answer: "first", hintKo: "첫번째(f...)", grammarNote: "2단계 핵심 문장: The first thing I can see from/in this picture is ~" },
+          { answer: "from", accepts: ["from", "in"], hintKo: "전치사(from/in)", grammarNote: "from this picture / in this picture 둘 다 가능!" },
           { answer: "at", hintKo: "전치사(테이블에)", grammarNote: "테이블에 앉다: sitting at a table" },
-          { answer: "In", hintKo: "전치사(배경에)", grammarNote: "배경 고정 표현: In the background" }
+          { answer: "One", hintKo: "한 명(O...)", grammarNote: "두 사람 구분 ①: One of them is ~" },
+          { answer: "other", hintKo: "나머지(o...)", grammarNote: "두 사람 구분 ②: the other is ~" },
+          { answer: "Both", hintKo: "둘 다(B...)", grammarNote: "두 사람 공통점 묶기: Both of them are ~ing" }
         ] },
       { id: "P2-03",
-        parts: ["This is a picture taken ", " ", " a sunny ", ". ", " the foreground, a man is ", " on a path. ", " the left, a woman is reading a book."],
+        parts: ["This is a picture taken ", " ", " a ", ". The ", " thing I can see ", " this picture is a man ", " in the foreground. ", " the left side, a woman is sitting ", " a bench."],
         blanks: [
-          { answer: "outdoors", hintKo: "실외에서(o...)", grammarNote: "야외 사진 만능 표현: taken outdoors" },
-          { answer: "at", accepts: ["at", "in"], hintKo: "전치사(at/in)", grammarNote: "공원 전치사: at a park / in a park" },
-          { answer: "park", hintKo: "장소(공원)", grammarNote: "공원 장소 키워드: park" },
-          { answer: "In", hintKo: "전치사(전경에)", grammarNote: "앞쪽 위치 표현: In the foreground" },
-          { answer: "jogging", accepts: ["jogging", "running"], hintKo: "조깅/달리는(~ing)", grammarNote: "현재진행형: is jogging / running" },
-          { answer: "On", hintKo: "전치사(왼쪽에)", grammarNote: "좌우 고정 전치사: On the left / On the right" }
+          { answer: "outdoors", hintKo: "실외에서(o...)", grammarNote: "야외 사진 도입: taken outdoors" },
+          { answer: "at", accepts: ["at", "in"], hintKo: "전치사(at/in)", grammarNote: "공원 전치사: at/in a park" },
+          { answer: "park", hintKo: "장소(공원)", grammarNote: "장소 키워드: park" },
+          { answer: "first", hintKo: "첫번째(f...)", grammarNote: "2단계 핵심 문장: The first thing I can see ~" },
+          { answer: "from", accepts: ["from", "in"], hintKo: "전치사(from/in)", grammarNote: "from this picture / in this picture 둘 다 가능!" },
+          { answer: "jogging", accepts: ["jogging", "running"], hintKo: "조깅하는(~ing)", grammarNote: "명사+ing 수식: a man jogging" },
+          { answer: "On", hintKo: "전치사(왼쪽에)", grammarNote: "좌우 위치 전치사: On the left side" },
+          { answer: "on", hintKo: "전치사(벤치에)", grammarNote: "벤치 위에 앉다: sitting on a bench" }
         ] },
       { id: "P2-04",
-        parts: ["This is a picture taken ", " ", " a street ", ". A vendor wearing an apron is ", " behind a stall and ", " a paper bag to a customer."],
+        parts: ["This is a picture taken ", " ", " a street ", ". The ", " thing I can see ", " this picture is two people. ", " of them is a vendor ", " behind a stall, and the ", " is a customer."],
         blanks: [
-          { answer: "outdoors", hintKo: "실외에서(o...)", grammarNote: "야외 만능 표현: taken outdoors" },
+          { answer: "outdoors", hintKo: "실외에서(o...)", grammarNote: "야외 도입: taken outdoors" },
           { answer: "at", accepts: ["at", "in"], hintKo: "전치사(at/in)", grammarNote: "시장 전치사: at a street market" },
-          { answer: "market", hintKo: "장소(시장)", grammarNote: "거리 시장 키워드: street market" },
-          { answer: "standing", hintKo: "서 있는(~ing)", grammarNote: "현재진행형: is standing behind a stall" },
-          { answer: "handing", accepts: ["handing", "giving"], hintKo: "건네주는(~ing)", grammarNote: "물건 건네기: handing / giving A to B" }
+          { answer: "market", hintKo: "장소(시장)", grammarNote: "장소 키워드: street market" },
+          { answer: "first", hintKo: "첫번째(f...)", grammarNote: "2단계 핵심 문장: The first thing I can see ~" },
+          { answer: "from", accepts: ["from", "in"], hintKo: "전치사(from/in)", grammarNote: "from/in this picture 둘 다 가능!" },
+          { answer: "One", hintKo: "한 명(O...)", grammarNote: "두 사람 구분: One of them" },
+          { answer: "standing", hintKo: "서있는(~ing)", grammarNote: "명사+ing 수식: a vendor standing behind a stall" },
+          { answer: "other", hintKo: "나머지(o...)", grammarNote: "두 사람 구분: the other is a customer" }
         ] },
       { id: "P2-05",
-        parts: ["This is a picture taken ", " ", " a clothing ", ". ", " the left side, a woman is browsing clothes ", " a rack. On the right, a clerk is ", " a sweater."],
+        parts: ["This is a picture taken ", " ", " a clothing ", ". The ", " thing I can see ", " this picture is two women. ", " the left, a customer is browsing clothes ", " a rack. ", " the background, items are displayed on shelves."],
         blanks: [
-          { answer: "indoors", hintKo: "실내에서(i...)", grammarNote: "실내 사진 만능 표현: taken indoors" },
-          { answer: "at", accepts: ["at", "in"], hintKo: "전치사(at/in)", grammarNote: "매장 전치사: at a store / in a store" },
-          { answer: "store", accepts: ["store", "shop"], hintKo: "장소(매장)", grammarNote: "의류 매장 키워드: clothing store / shop" },
-          { answer: "On", hintKo: "전치사(왼쪽에)", grammarNote: "좌우 전치사: On the left side" },
-          { answer: "on", hintKo: "전치사(행거에)", grammarNote: "걸려 있는 옷: clothes on a rack" },
-          { answer: "holding", hintKo: "들고 있는(~ing)", grammarNote: "현재진행형: is holding a sweater" }
+          { answer: "indoors", hintKo: "실내에서(i...)", grammarNote: "실내 도입: taken indoors" },
+          { answer: "at", accepts: ["at", "in"], hintKo: "전치사(at/in)", grammarNote: "매장 전치사: at/in a store" },
+          { answer: "store", accepts: ["store", "shop"], hintKo: "장소(매장)", grammarNote: "장소 키워드: clothing store" },
+          { answer: "first", hintKo: "첫번째(f...)", grammarNote: "2단계 핵심 문장: The first thing I can see ~" },
+          { answer: "from", accepts: ["from", "in"], hintKo: "전치사(from/in)", grammarNote: "from/in this picture 둘 다 가능!" },
+          { answer: "On", hintKo: "전치사(왼쪽에)", grammarNote: "좌우 전치사: On the left" },
+          { answer: "on", hintKo: "전치사(행거에)", grammarNote: "걸린 옷: clothes on a rack" },
+          { answer: "In", hintKo: "전치사(배경에)", grammarNote: "배경 전치사: In the background" }
         ] },
       { id: "P2-06",
-        parts: ["This is a picture taken ", " a ", " room. Four people are ", " around a long table, while a man is ", " at a chart ", " a whiteboard."],
+        parts: ["This is a picture taken ", " an ", ". The ", " thing I can see ", " this picture is five people ", " a meeting. There is a man pointing at a chart, and ", " man is sitting at the table. In the background, I can see office ", "."],
         blanks: [
-          { answer: "in", accepts: ["in", "at"], hintKo: "전치사(in)", grammarNote: "방 안 전치사: in a conference room" },
-          { answer: "conference", accepts: ["conference", "meeting"], hintKo: "장소(회의실)", grammarNote: "회의실 키워드: conference room / meeting room" },
-          { answer: "sitting", hintKo: "앉아있는(~ing)", grammarNote: "현재진행형: are sitting around a table" },
-          { answer: "pointing", hintKo: "가리키는(~ing)", grammarNote: "발표 핵심 동사: pointing at a chart" },
-          { answer: "on", hintKo: "전치사(보드 위의)", grammarNote: "표면 접촉 전치사: on a whiteboard" }
+          { answer: "in", accepts: ["in", "at"], hintKo: "전치사(in)", grammarNote: "실내 공간 전치사: in an office" },
+          { answer: "office", accepts: ["office", "conference room"], hintKo: "장소(사무실)", grammarNote: "장소 키워드: office" },
+          { answer: "first", hintKo: "첫번째(f...)", grammarNote: "2단계 핵심: The first thing I can see ~" },
+          { answer: "from", accepts: ["from", "in"], hintKo: "전치사(from/in)", grammarNote: "from/in this picture 둘 다 가능!" },
+          { answer: "having", hintKo: "회의하는(~ing)", grammarNote: "명사+ing 수식: five people having a meeting" },
+          { answer: "another", hintKo: "또 다른(a...)", grammarNote: "3명 이상 지칭 구분: a man → the man → another man!" },
+          { answer: "furniture", hintKo: "가구(s금지!)", grammarNote: "셀 수 없는 명사: furniture (furnitures X!)" }
         ] },
       { id: "P2-07",
-        parts: ["This is a picture taken ", " ", " a ", ". ", " the middle, a waiter is ", " plates of food to a family sitting ", " a table."],
+        parts: ["This is a picture taken ", " ", " a ", ". The ", " thing I can see ", " this picture is a waiter ", " food to a family sitting ", " a table."],
         blanks: [
-          { answer: "indoors", hintKo: "실내에서(i...)", grammarNote: "실내 만능 표현: taken indoors" },
+          { answer: "indoors", hintKo: "실내에서(i...)", grammarNote: "실내 도입: taken indoors" },
           { answer: "at", accepts: ["at", "in"], hintKo: "전치사(at/in)", grammarNote: "식당 전치사: at/in a restaurant" },
-          { answer: "restaurant", hintKo: "장소(레스토랑)", grammarNote: "식당 키워드: restaurant" },
-          { answer: "In", hintKo: "전치사(가운데에)", grammarNote: "위치 표현: In the middle" },
-          { answer: "serving", hintKo: "서빙하는(~ing)", grammarNote: "웨이터 핵심 동사: is serving food" },
+          { answer: "restaurant", hintKo: "장소(레스토랑)", grammarNote: "장소 키워드: restaurant" },
+          { answer: "first", hintKo: "첫번째(f...)", grammarNote: "2단계 핵심: The first thing I can see ~" },
+          { answer: "from", accepts: ["from", "in"], hintKo: "전치사(from/in)", grammarNote: "from/in this picture 둘 다 가능!" },
+          { answer: "serving", hintKo: "서빙하는(~ing)", grammarNote: "명사+ing 수식: a waiter serving food" },
           { answer: "at", hintKo: "전치사(테이블에)", grammarNote: "테이블에 앉다: sitting at a table" }
         ] },
       { id: "P2-08",
-        parts: ["This is a picture taken indoors ", " an ", " terminal. Several travelers are ", " rolling suitcases. ", " the left, two people are looking ", " a screen."],
+        parts: ["This is a picture taken ", " ", " an ", ". The ", " thing I can see ", " this picture is many travelers ", " suitcases. ", " the left, two people are looking ", " a screen."],
         blanks: [
-          { answer: "at", accepts: ["at", "in"], hintKo: "전치사(at/in)", grammarNote: "공항 전치사: at an airport" },
-          { answer: "airport", hintKo: "장소(공항)", grammarNote: "공항 키워드: airport terminal" },
-          { answer: "pulling", accepts: ["pulling", "carrying"], hintKo: "끌고있는(~ing)", grammarNote: "캐리어 동작: pulling suitcases" },
+          { answer: "indoors", hintKo: "실내에서(i...)", grammarNote: "실내 도입: taken indoors" },
+          { answer: "at", accepts: ["at", "in"], hintKo: "전치사(at/in)", grammarNote: "공항 전치사: at/in an airport" },
+          { answer: "airport", hintKo: "장소(공항)", grammarNote: "장소 키워드: airport" },
+          { answer: "first", hintKo: "첫번째(f...)", grammarNote: "2단계 핵심: The first thing I can see ~" },
+          { answer: "from", accepts: ["from", "in"], hintKo: "전치사(from/in)", grammarNote: "from/in this picture 둘 다 가능!" },
+          { answer: "pulling", accepts: ["pulling", "carrying"], hintKo: "끌고있는(~ing)", grammarNote: "명사+ing 수식: travelers pulling suitcases" },
           { answer: "On", hintKo: "전치사(왼쪽에)", grammarNote: "좌우 전치사: On the left" },
           { answer: "at", hintKo: "전치사(~을 보다)", grammarNote: "시선 전치사: looking at a screen" }
         ] },
       { id: "P2-09",
-        parts: ["This is a picture taken indoors ", " a ", ". Two people are ", " at a wooden table and ", " notes. ", " the background, there ", " tall bookshelves."],
+        parts: ["This is a picture taken ", " ", " a ", ". The ", " thing I can see ", " this picture is two people studying. ", " of them is a man, and the ", " is a woman. ", " of them are taking notes."],
         blanks: [
+          { answer: "indoors", hintKo: "실내에서(i...)", grammarNote: "실내 도입: taken indoors" },
           { answer: "at", accepts: ["at", "in"], hintKo: "전치사(at/in)", grammarNote: "도서관 전치사: at/in a library" },
-          { answer: "library", hintKo: "장소(도서관)", grammarNote: "도서관 키워드: library" },
-          { answer: "sitting", hintKo: "앉아있는(~ing)", grammarNote: "현재진행형: are sitting at a table" },
-          { answer: "taking", accepts: ["taking", "writing"], hintKo: "필기하는(~ing)", grammarNote: "필기 표현: taking notes" },
-          { answer: "In", hintKo: "전치사(배경에)", grammarNote: "배경 전치사: In the background" },
-          { answer: "are", hintKo: "be동사(복수)", grammarNote: "복수 수일치: there are tall bookshelves" }
+          { answer: "library", hintKo: "장소(도서관)", grammarNote: "장소 키워드: library" },
+          { answer: "first", hintKo: "첫번째(f...)", grammarNote: "2단계 핵심: The first thing I can see ~" },
+          { answer: "from", accepts: ["from", "in"], hintKo: "전치사(from/in)", grammarNote: "from/in this picture 둘 다 가능!" },
+          { answer: "One", hintKo: "한 명(O...)", grammarNote: "두 사람 구분: One of them" },
+          { answer: "other", hintKo: "나머지(o...)", grammarNote: "두 사람 구분: the other is a woman" },
+          { answer: "Both", hintKo: "둘 다(B...)", grammarNote: "공통점 묶기: Both of them are ~ing" }
         ] },
       { id: "P2-10",
-        parts: ["This is a picture taken indoors ", " a ", ". ", " the foreground, a woman is ", " a shopping cart and reaching for a product ", " a shelf."],
+        parts: ["This is a picture taken ", " ", " a ", ". The ", " thing I can see ", " this picture is a woman ", " a cart. There are many products ", " on the shelves."],
         blanks: [
+          { answer: "indoors", hintKo: "실내에서(i...)", grammarNote: "실내 도입: taken indoors" },
           { answer: "at", accepts: ["at", "in"], hintKo: "전치사(at/in)", grammarNote: "마트 전치사: at/in a supermarket" },
-          { answer: "supermarket", accepts: ["supermarket", "grocery store", "store"], hintKo: "장소(마트)", grammarNote: "마트 키워드: supermarket / grocery store" },
-          { answer: "In", hintKo: "전치사(전경에)", grammarNote: "전경 전치사: In the foreground" },
-          { answer: "pushing", hintKo: "밀고있는(~ing)", grammarNote: "카트 동작: pushing a shopping cart" },
-          { answer: "on", hintKo: "전치사(선반 위의)", grammarNote: "선반 위: on a shelf" }
+          { answer: "supermarket", accepts: ["supermarket", "store", "grocery store"], hintKo: "장소(마트)", grammarNote: "장소 키워드: supermarket" },
+          { answer: "first", hintKo: "첫번째(f...)", grammarNote: "2단계 핵심: The first thing I can see ~" },
+          { answer: "from", accepts: ["from", "in"], hintKo: "전치사(from/in)", grammarNote: "from/in this picture 둘 다 가능!" },
+          { answer: "pushing", hintKo: "밀고있는(~ing)", grammarNote: "명사+ing 능동 수식: a woman pushing a cart" },
+          { answer: "displayed", hintKo: "진열된(p.p.)", grammarNote: "명사+과거분사 수동 수식: products displayed on the shelves!" }
         ] },
       { id: "P2-11",
-        parts: ["This is a picture taken ", " ", " a bus ", ". Three commuters are ", " under a shelter, and one person is ", " a smartphone."],
+        parts: ["This is a picture taken ", " ", " a bus ", ". The ", " thing I can see ", " this picture is three commuters ", " under a shelter. ", " the background, I can see trees."],
         blanks: [
           { answer: "outdoors", hintKo: "실외에서(o...)", grammarNote: "야외 도입: taken outdoors" },
           { answer: "at", hintKo: "전치사(정류장에)", grammarNote: "특정 지점 전치사: at a bus stop" },
-          { answer: "stop", hintKo: "장소(정류장)", grammarNote: "버스 정류장: bus stop" },
-          { answer: "waiting", accepts: ["waiting", "standing"], hintKo: "기다리는(~ing)", grammarNote: "현재진행형: are waiting under a shelter" },
-          { answer: "checking", accepts: ["checking", "looking at", "using"], hintKo: "확인하는(~ing)", grammarNote: "폰 보기: checking / using a smartphone" }
+          { answer: "stop", hintKo: "장소(정류장)", grammarNote: "장소 키워드: bus stop" },
+          { answer: "first", hintKo: "첫번째(f...)", grammarNote: "2단계 핵심: The first thing I can see ~" },
+          { answer: "from", accepts: ["from", "in"], hintKo: "전치사(from/in)", grammarNote: "from/in this picture 둘 다 가능!" },
+          { answer: "waiting", accepts: ["waiting", "standing"], hintKo: "기다리는(~ing)", grammarNote: "명사+ing 수식: three commuters waiting" },
+          { answer: "In", hintKo: "전치사(배경에)", grammarNote: "배경 전치사: In the background" }
         ] },
       { id: "P2-12",
-        parts: ["This is a picture taken ", " ", " a ", " site. Two workers ", " hard hats are looking ", " blueprints together."],
+        parts: ["This is a picture taken ", " ", " a ", " site. The ", " thing I can see ", " this picture is two workers. ", " of them are wearing hard hats and looking ", " blueprints."],
         blanks: [
           { answer: "outdoors", hintKo: "실외에서(o...)", grammarNote: "야외 도입: taken outdoors" },
           { answer: "at", accepts: ["at", "on"], hintKo: "전치사(현장에)", grammarNote: "현장 전치사: at a construction site" },
           { answer: "construction", hintKo: "장소(건설)", grammarNote: "건설현장: construction site" },
-          { answer: "wearing", hintKo: "쓰고있는(~ing)", grammarNote: "착용 묘사: wearing hard hats" },
+          { answer: "first", hintKo: "첫번째(f...)", grammarNote: "2단계 핵심: The first thing I can see ~" },
+          { answer: "from", accepts: ["from", "in"], hintKo: "전치사(from/in)", grammarNote: "from/in this picture 둘 다 가능!" },
+          { answer: "Both", hintKo: "둘 다(B...)", grammarNote: "두 사람 공통점 묶기: Both of them are wearing ~" },
           { answer: "at", hintKo: "전치사(~을 보다)", grammarNote: "시선 전치사: looking at blueprints" }
         ] }
     ];
@@ -198,8 +226,56 @@ window.TOSS_BLANKFILL = (function () {
     });
 
     // -----------------------------------------------------------------------
-    // PART 3: 30세트 전체 Q7 — 시계토끼 만능문장 키워드 직접 입력!
+    // PART 3: 시계토끼 2026 가이드북 핵심 패턴 전용 빈칸 + 30세트 전체 Q7!
+    // (질문 표현 재활용 · 과거 치트키 The other day / was able to · 주어/동사 변형)
     // -----------------------------------------------------------------------
+    const p3GuidebookDrills = [
+      {
+        id: "BF-P3-GB1", subType: "p3_q5_past", subTypeName: "가이드북 핵심 · 경험(Have you ever)",
+        title: "화분 식물 경험 (질문 재활용 + 만능변형)",
+        sourceData: { qNum: 5, topic: "화분 식물 (Potted Plants)", intro: "A lifestyle magazine is asking about hobbies at home.", question: "Have you ever grown potted plants at home? Why or why not?" },
+        parts: ["Yes, I ", " grown some potted plants at home. It ", " my stress and I can ", "."],
+        blanks: [
+          { answer: "have", hintKo: "현재완료(h...)", grammarNote: "Have you ever~ 질문엔 Yes, I have + 질문 표현 그대로 재활용!" },
+          { answer: "relieves", hintKo: "풀어준다(r...)", grammarNote: "만능문장 변형: It relieves their stress → my stress!" },
+          { answer: "relax", hintKo: "쉬다(r...)", grammarNote: "만능문장 변형: they can relax → I can relax!" }
+        ],
+        tip: "가이드북 p.5~6 핵심! Have you ever 질문에 질문 표현 복사 + 만능문장 주어(their→my/I) 변형!",
+        goldenIds: ["G01"]
+      },
+      {
+        id: "BF-P3-GB2", subType: "p3_q5_freq", subTypeName: "가이드북 핵심 · 빈도/종류",
+        title: "모바일 게임 빈도 & 종류 (복수 They 연결)",
+        sourceData: { qNum: 5, topic: "모바일 게임 (Mobile Games)", intro: "A game company is conducting a survey about mobile games.", question: "How often do you play mobile games, and what kind of games do you enjoy?" },
+        parts: ["I play mobile games ", " every day, and I enjoy puzzle games. ", " are fun and ", ", so I don't get bored."],
+        blanks: [
+          { answer: "almost", accepts: ["almost", "nearly"], hintKo: "거의(a...)", grammarNote: "강의 빈도 표현: almost every day / twice a week / once in a while" },
+          { answer: "They", hintKo: "복수대명사(T...)", grammarNote: "puzzle games가 복수이므로 뒤에서 They are로 연결!" },
+          { answer: "entertaining", hintKo: "즐거운(e...)", grammarNote: "가이드북 만능 표현: fun and entertaining" }
+        ],
+        tip: "가이드북 p.6 핵심! 질문 2개(빈도+종류)를 한 문장으로 잇고 복수명사는 They로 받으세요!",
+        goldenIds: ["G03"]
+      },
+      {
+        id: "BF-P3-GB3", subType: "p3_q7_opinion", subTypeName: "가이드북 핵심 · Q7 30초 + 과거 치트키",
+        title: "모바일 게임 선택 기준 & 막힐 때 과거 치트키",
+        sourceData: { qNum: 7, topic: "모바일 게임 (Mobile Games)", intro: "A game company is conducting a survey about mobile games.", question: "When downloading a mobile game, what is the most important: genre, difficulty, or playing with friends?" },
+        parts: ["I think playing with friends is the ", " important. It's more fun to play games ", " a group. The ", " day, I played a game with friends and I was ", " to share useful info. It was ", "!"],
+        blanks: [
+          { answer: "most", hintKo: "가장(m...)", grammarNote: "중요도 서론: is the most important" },
+          { answer: "in", hintKo: "전치사(그룹으로)", grammarNote: "가이드북 만능 변형: do things in a group → play games in a group!" },
+          { answer: "other", hintKo: "저번에(The o... day)", grammarNote: "막힐 때 과거 치트키: The other day, I ~" },
+          { answer: "able", hintKo: "can과거(was a... to)", grammarNote: "can의 과거형: I was able to ~!" },
+          { answer: "awesome", accepts: ["awesome", "great", "good"], hintKo: "최고였다(a...)", grammarNote: "좋았던 경험 마무리: I really liked it. It was awesome." }
+        ],
+        tip: "가이드북 p.5, p.8 필살기! 이유가 막히면 The other day, I ~ / I was able to ~ / It was awesome!",
+        goldenIds: ["G04", "G16"]
+      }
+    ];
+    p3GuidebookDrills.forEach((d) => {
+      items.push(makeBlankItem(3, d.id, d.subType, d.subTypeName, d.title, d.sourceData, d.parts, d.blanks, [], d.tip, d.goldenIds));
+    });
+
     const p3KwList = [
       { word: "relieves", hintKo: "풀어준다(r...)", note: "만능동사: relieves my stress" },
       { word: "stress", hintKo: "스트레스(s...)", note: "만능명사: relieves my stress" },
@@ -260,8 +336,47 @@ window.TOSS_BLANKFILL = (function () {
     });
 
     // -----------------------------------------------------------------------
-    // PART 4: 30개 표 전체 — 전치사(on/at/in) & 오답정정(Actually/change) 직접 입력!
+    // PART 4: 시계토끼 가이드북 3대 표(행사·면접·수업) 전치사 6종 + 동사 4종 전용 + 30표 전체!
     // -----------------------------------------------------------------------
+    const p4GuidebookDrills = [
+      {
+        id: "BF-P4-GB1", subType: "p4_conference", subTypeName: "가이드북 핵심 · 행사표(held/give/lead)",
+        title: "행사 일정표 전치사(on/in/at/from~to) & 동사(held/give/lead)",
+        sourceData: { qNum: 10, qType: "행사표 전치사·동사", question: "Could you tell me when the conference is held and about Dr. Hannah Lee's sessions?", table: Q.part4[0] },
+        parts: ["The conference will be ", " ", " Friday, Oct 16 ", " Grand Hall. First, ", " 9:00 ", " 10:00, Dr. Lee will ", " the keynote. Second, she will ", " a workshop ", " data analytics."],
+        blanks: [
+          { answer: "held", hintKo: "개최되다(h...)", grammarNote: "행사 개최 공식: will be held" },
+          { answer: "on", hintKo: "전치사(날짜)", grammarNote: "날짜·요일 앞 전치사: on Friday, Oct 16" },
+          { answer: "in", accepts: ["in", "at"], hintKo: "전치사(실내/장소)", grammarNote: "실내·도시·홀 전치사: in Grand Hall (at도 허용)" },
+          { answer: "from", hintKo: "전치사(~부터)", grammarNote: "시간 범위 공식: from A to B" },
+          { answer: "to", hintKo: "전치사(~까지)", grammarNote: "시간 범위 공식: from 9:00 to 10:00" },
+          { answer: "give", hintKo: "연설하다(g...)", grammarNote: "강의 동사 구분: 연설·강의는 give!" },
+          { answer: "lead", hintKo: "진행하다(l...)", grammarNote: "강의 동사 구분: 워크숍·세션·미팅은 lead!" },
+          { answer: "on", hintKo: "전치사(~주제)", grammarNote: "주제 전치사: a workshop on [주제]!" }
+        ],
+        tip: "가이드북 p.9~10 핵심! 개최(held) · 날짜(on) · 범위(from~to) · 연설(give) · 워크숍(lead) · 주제(on)!",
+        goldenIds: []
+      },
+      {
+        id: "BF-P4-GB2", subType: "p4_interview", subTypeName: "가이드북 핵심 · 면접표(with/from/canceled)",
+        title: "면접 일정표 (interview with ~ from ~ / has been canceled)",
+        sourceData: { qNum: 9, qType: "면접표 전치사·취소", question: "Could you confirm my interviews with Grace Lin and Kevin Patel?", table: Q.part4[2] },
+        parts: ["You have an interview ", " Grace Lin ", " Orion Global ", " 10:30 a.m. ", ", Kevin Patel's interview has been ", "."],
+        blanks: [
+          { answer: "with", hintKo: "전치사(면접대상)", grammarNote: "가이드북 공식: 발표자는 by / 미팅·면접 참여자는 with!" },
+          { answer: "from", hintKo: "전치사(소속회사)", grammarNote: "면접표 공식: interview with [사람] from [회사]" },
+          { answer: "at", hintKo: "전치사(시각)", grammarNote: "시각 앞 전치사: at 10:30 a.m." },
+          { answer: "Actually", hintKo: "사실은(A...)", grammarNote: "Q9 변경·취소 정정 시작어: Actually, ~" },
+          { answer: "canceled", accepts: ["canceled", "cancelled", "rescheduled"], hintKo: "취소/변경(c...)", grammarNote: "취소 공식: it has been canceled!" }
+        ],
+        tip: "가이드북 p.10 면접표 핵심! interview with [사람] from [회사] + it has been canceled!",
+        goldenIds: []
+      }
+    ];
+    p4GuidebookDrills.forEach((d) => {
+      items.push(makeBlankItem(4, d.id, d.subType, d.subTypeName, d.title, d.sourceData, d.parts, d.blanks, [], d.tip, d.goldenIds));
+    });
+
     Q.part4.forEach((set) => {
       // Q8 preposition drill (on/at/in) + Q9 correction drill
       const q8 = set.questions.find((q) => q.qNum === 8);
@@ -340,8 +455,30 @@ window.TOSS_BLANKFILL = (function () {
     });
 
     // -----------------------------------------------------------------------
-    // PART 5: 30문항 전체 — 뼈대 연결어 + 만능문장 키워드 직접 입력!
+    // PART 5: 시계토끼 6단계(연결문장 · 과거 개인경험 · 보도자료 예시) 전용 + 30문항 전체!
     // -----------------------------------------------------------------------
+    items.push(
+      makeBlankItem(
+        5, "BF-P5-GB1", "p5_agree", "가이드북 핵심 · 6단계 완벽 뼈대 (익스트림 스포츠)",
+        "초등학생 익스트림 스포츠 (과거 개인경험 + 보도자료)",
+        { question: "Do you agree or disagree that elementary school students should be allowed to learn extreme sports like rock climbing or surfing?" },
+        ["I completely ", " with the statement. Let me ", " why I think this way. ", " of all, they can learn new skills. When I ", " in elementary school, I was ", " to learn safety tips. Second, ", " to a recent news ", ", experts say it broadens their perspective. Therefore, for these ", ", I strongly believe so."],
+        [
+          { answer: "agree", hintKo: "동의하다(a...)", grammarNote: "1단계 서론: I completely agree with the statement." },
+          { answer: "explain", hintKo: "설명하다(e...)", grammarNote: "2단계 연결 문장: Let me explain why I think this way." },
+          { answer: "First", hintKo: "첫째로(F...)", grammarNote: "3단계 본론1: First of all, ~" },
+          { answer: "was", hintKo: "과거시제(w...)", grammarNote: "개인 경험은 반드시 과거 시제! When I was in elementary school," },
+          { answer: "able", hintKo: "can과거(a...)", grammarNote: "과거 가능 표현: I was able to ~" },
+          { answer: "according", hintKo: "~에 따르면(a...)", grammarNote: "4단계 보도자료 치트키: According to a recent news report," },
+          { answer: "report", hintKo: "보도/기사(r...)", grammarNote: "According to a recent news report, experts say that ~" },
+          { answer: "reasons", hintKo: "이유들(r...)", grammarNote: "5단계 결론: Therefore, for these reasons, I strongly believe..." }
+        ],
+        [],
+        "가이드북 p.11 완벽 반영! [서론 → Let me explain → First of all + 과거 개인경험 → Second + According to a recent news report → Therefore, for these reasons]!",
+        ["G36", "G37"]
+      )
+    );
+
     Q.part5.forEach((p5) => {
       const ans = p5.modelAnswer;
       const targets = [

@@ -1,4 +1,4 @@
-const CACHE_NAME = "toss-rabbit-pwa-v4";
+const CACHE_NAME = "toss-rabbit-pwa-v6";
 const ASSETS = [
   "./",
   "./index.html",
